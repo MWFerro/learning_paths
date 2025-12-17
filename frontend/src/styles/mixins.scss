@@ -1,0 +1,13 @@
+@import 'variables';
+
+@mixin brutal-border {
+  border: $border-black;
+  border-radius: 0;
+}
+
+@mixin button-reset {
+  border: none;
+  background: none;
+ padding: 0;
+  cursor: pointer;
+}

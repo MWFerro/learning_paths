@@ -1,0 +1,27 @@
+// Colors
+$color-black: #000;
+$color-white: #ffffff;
+$color-grey-light: #f5f5f5;
+$color-grey-dark: #3333;
+$color-accent: #ccff00; // Neon Green
+$color-error: #ff3300;
+
+// Typography
+$font-family-primary: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+$font-size-base: 16px;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 4rem;
+
+// Borders
+$border-width: 2px;
+$border-style: solid;
+$border-black: $border-width $border-style $color-black;
+
+// Layout
+$container-width: 1200px;
