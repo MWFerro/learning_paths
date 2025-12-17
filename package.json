@@ -1,0 +1,14 @@
+{
+  "name": "learning-path-app",
+  "version": "1.0.0",
+  "description": "Learning Path Management System",
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd backend && npm run start:dev",
+    "start:frontend": "cd frontend && ng serve",
+    "setup": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^7.0.0"
+  }
+}
