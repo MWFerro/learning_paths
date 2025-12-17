@@ -1,0 +1,26 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.app-container {
+  min-height: 100vh;
+ display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  @include brutal-border;
+  padding: $spacing-md;
+  background-color: $color-black;
+  color: $color-white;
+  text-align: center;
+  
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+}
+
+.app-main {
+  flex: 1;
+  padding: $spacing-md 0;
+}
