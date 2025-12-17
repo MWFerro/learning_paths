@@ -1,0 +1,70 @@
+<div class="learning-path-container">
+  <header class="path-header">
+    <div *ngIf="loading" class="loading">Loading...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    
+    <div *ngIf="learningPath && !loading">
+      <h1>{{ learningPath.title }}</h1>
+      <div *ngIf="learningPath.description" class="path-description" [innerHTML]="formatDescription(learningPath.description)"></div>
+      
+      <div class="progress-summary">
+        <p>You completed {{ learningPath.metadata.completedModules }} of {{ learningPath.metadata.totalModules }} modules ({{ learningPath.metadata.completionRate }}%)</p>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="learningPath.metadata.completionRate"></div>
+        </div>
+        <button class="btn reset-btn" (click)="resetProgress()">Reset Progress</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls" *ngIf="learningPath && !loading">
+    <div class="filter-options">
+      <label class="label">Show:</label>
+      <select [(ngModel)]="selectedFilter" class="input-field filter-select">
+        <option value="all">All Modules</option>
+        <option value="incomplete">Incomplete Only</option>
+        <option value="locked">Locked Only</option>
+      </select>
+    </div>
+  </div>
+
+  <main class="modules-list">
+    <div 
+      *ngFor="let module of filteredModules" 
+      class="module-card"
+      [class.completed]="module.completed"
+      [class.locked]="module.locked && !module.completed"
+    >
+      <div class="module-info">
+        <h3 class="module-title">{{ module.order }}. {{ getModuleTitle(module.moduleId) }}</h3>
+        <p class="module-time">{{ getModuleTime(module.moduleId) }} min</p>
+        
+        <div class="module-status">
+          <span 
+            class="status-badge" 
+            [class.completed]="module.completed"
+            [class.available]="!module.locked && !module.completed"
+            [class.locked]="module.locked && !module.completed"
+          >
+            {{ getStatusText(module) }}
+          </span>
+          
+          <div class="prerequisites" *ngIf="getPrerequisites(module.moduleId).length > 0">
+            Prereqs: {{ getPrerequisitesDisplay(module.moduleId) }}
+          </div>
+        </div>
+      </div>
+      
+      <div class="tooltip-container">
+        <span class="tooltip-text" *ngIf="module.locked">Complete prerequisites first</span>
+        <button 
+          class="btn complete-btn"
+          [disabled]="module.locked || module.completed"
+          (click)="markModuleAsCompleted(module.moduleId); $event.preventDefault(); $event.stopPropagation()"
+        >
+          {{ module.completed ? 'Completed' : module.locked ? 'Locked' : 'Mark as completed' }}
+        </button>
+      </div>
+    </div>
+  </main>
+</div>

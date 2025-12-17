@@ -1,0 +1,260 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.learning-path-container {
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: $spacing-md;
+}
+
+.path-header {
+  margin-bottom: $spacing-md;
+  text-align: center;
+  
+  h1 {
+    margin-bottom: $spacing-sm;
+  }
+  
+  h3 {
+    text-align: center;
+    margin: $spacing-sm 0;
+  }
+  
+  .path-description {
+    margin-bottom: $spacing-md;
+    font-size: 1.2rem;
+ }
+  
+  .progress-summary {
+    @include brutal-border;
+    padding: $spacing-sm;
+    background-color: $color-white;
+    
+    p {
+      margin-bottom: $spacing-xs;
+      font-weight: $font-weight-bold;
+    }
+  }
+  
+  .progress-bar {
+    @include brutal-border;
+    width: 100%;
+    height: 2rem;
+    background-color: $color-grey-light;
+    overflow: hidden;
+    
+    .progress-fill {
+      height: 100%;
+      background-color: $color-accent;
+      transition: width 0.3s ease;
+    }
+  }
+  
+ .reset-btn {
+    @include brutal-border;
+    padding: $spacing-sm $spacing-md;
+    background-color: #ff3300;
+    color: $color-white;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    margin-top: $spacing-sm;
+    display: inline-block;
+    
+    &:hover {
+      background-color: $color-white;
+      color: #ff3300;
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #ff3300;
+    }
+    
+    &:active {
+      transform: translate(0, 0);
+      box-shadow: none;
+    }
+  }
+}
+
+.controls {
+  margin-bottom: $spacing-md;
+  
+  .filter-options {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    
+    .filter-select {
+      @include brutal-border;
+      padding: $spacing-xs $spacing-sm;
+      font-family: inherit;
+      background-color: $color-white;
+    }
+  }
+}
+
+.modules-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.module-card {
+  @include brutal-border;
+  padding: $spacing-md;
+  background-color: $color-white;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  
+  &.completed {
+    background-color: #f0fff0;
+  }
+  
+  &.locked {
+    background-color: #fff0f0;
+    opacity: 0.7;
+  }
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.module-info {
+  flex: 1;
+  min-width: 300px;
+  
+  .module-title {
+    margin-bottom: $spacing-xs;
+  }
+  
+  .module-time {
+    color: $color-black;
+    opacity: 0.7;
+    margin-bottom: $spacing-xs;
+    font-weight: $font-weight-bold;
+  }
+  
+  .module-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-xs;
+    
+    .status-badge {
+      @include brutal-border;
+      padding: $spacing-xs $spacing-sm;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      
+      &.completed {
+        background-color: #4caf50;
+        color: $color-white;
+      }
+      
+      &.available {
+        background-color: #ffcc00;
+        color: $color-black;
+      }
+      
+      &.locked {
+        background-color: #f44336;
+        color: $color-white;
+      }
+    }
+    
+    .prerequisites {
+      font-size: 0.8rem;
+      color: $color-grey-dark;
+      font-style: italic;
+    }
+  }
+}
+
+.complete-btn {
+  @include brutal-border;
+  padding: $spacing-sm $spacing-md;
+  background-color: $color-black;
+  color: $color-white;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+ align-self: flex-start;
+  
+  &:hover:not(:disabled) {
+    background-color: $color-accent;
+    color: $color-black;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 $color-black;
+  }
+  
+  &:active:not(:disabled) {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+  
+ &:disabled {
+    background-color: $color-grey-dark;
+    color: $color-white;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: 768px) {
+    align-self: stretch;
+  }
+}
+
+.loading, .error {
+  @include brutal-border;
+  padding: $spacing-md;
+  text-align: center;
+  margin-bottom: $spacing-md;
+}
+
+.error {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  padding: 5px 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 14px;
+  white-space: nowrap;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent;
+  }
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}

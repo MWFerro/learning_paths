@@ -1,0 +1,11 @@
+<div class="simple-learning-path-container">
+  <div *ngIf="loading" class="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  
+  <div *ngIf="learningPath && !loading">
+    <h1>{{ learningPath.title }}</h1>
+    <p>{{ learningPath.description }}</p>
+    
+    <p>You completed {{ learningPath.metadata.completedModules }} of {{ learningPath.metadata.totalModules }} modules ({{ learningPath.metadata.completionRate }}%)</p>
+  </div>
+</div>
