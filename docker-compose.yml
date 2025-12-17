@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  xu_db:
+    image: postgres:15
+    container_name: xu_db
+    environment:
+      POSTGRES_DB: learning_path_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5455:5432"
+    volumes:
+      - xu_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  xu_db_data:
